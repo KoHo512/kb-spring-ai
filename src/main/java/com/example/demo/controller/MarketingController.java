@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -50,6 +51,11 @@ public class MarketingController {
                         .param("link", link)
                         .param("features", features))
                 .system(systemMessage)
+//                .options(OpenAiChatOptions.builder()
+//                        .model("gpt-5.6-luna")
+//                        .serviceTier("default") // default, flex, priority: GPU 할당 순위
+//                        .reasoningEffort("none") // none, low, medium, high, xhigh, max: 추론의 깊이
+//                )
                 .call().content();
 
         model.addAttribute("completion", completion);

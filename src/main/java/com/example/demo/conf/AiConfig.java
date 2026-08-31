@@ -1,6 +1,7 @@
 package com.example.demo.conf;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -9,6 +10,12 @@ public class AiConfig {
 
     @Bean
     public ChatClient chatClient(ChatClient.Builder builder) {
-        return builder.build();
+        return builder
+                .defaultOptions(OpenAiChatOptions.builder()
+                        .model("gpt-5.6-luna")
+                        .serviceTier("default") // default, flex, priority: GPU 할당 순위
+                        .reasoningEffort("none") // none, low, medium, high, xhigh, max: 추론의 깊이
+                )
+                .build();
     }
 }
