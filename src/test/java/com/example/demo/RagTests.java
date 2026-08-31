@@ -7,6 +7,7 @@ import org.springframework.ai.openai.OpenAiEmbeddingModel;
 import org.springframework.ai.reader.markdown.MarkdownDocumentReader;
 import org.springframework.ai.reader.markdown.config.MarkdownDocumentReaderConfig;
 import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
+import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -116,7 +117,11 @@ public class RagTests {
 
     @Test
     public void testSimilaritySearch() {
-        var documents = vectorStore.similaritySearch("책에 낙서를 좀 했는데 반품이 되나요?");
+        var documents = vectorStore.similaritySearch(SearchRequest.builder()
+                .query("책에 낙서를 좀 했는데 반품이 되나요?")
+                .filterExpression("docType == 'markdown'")
+                .similarityThreshold(0.7)
+                .topK(2).build());
 
         for (Document document : documents) {
             log.info("{}", document.getText());
