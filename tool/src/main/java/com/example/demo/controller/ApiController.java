@@ -3,9 +3,12 @@ package com.example.demo.controller;
 import com.example.demo.tool.ProductOrderTool;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
 
@@ -30,8 +33,11 @@ public class ApiController {
                 7. 문의 내용을 요청할 때는 문의 유형이나 예시를 나열하지 않습니다.
             """;
 
-    @PostMapping("/chats")
-    public String postChats(@RequestBody String message) {
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @PostMapping(value = "/chats", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> postChats(@RequestBody String message) {
         // Spring Security 적용해서 username 받아왔다고 가정
         String username = "seojun";
 
@@ -40,6 +46,6 @@ public class ApiController {
                 .user(message)
                 .tools(productOrderTool)
                 .toolContext(Map.of("username", username))
-                .call().content();
+                .stream().content().map(objectMapper::writeValueAsString);
     }
 }
