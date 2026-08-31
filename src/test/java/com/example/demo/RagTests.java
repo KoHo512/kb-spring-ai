@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.openai.OpenAiEmbeddingModel;
+import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -85,6 +86,14 @@ public class RagTests {
     @Test
     public void testVectorStoreSimple() {
         var documents = texts.stream().map(Document::new).toList();
+
+        vectorStore.write(documents);
+    }
+
+    @Test
+    public void testPdfDocumentReader() {
+        var reader = new PagePdfDocumentReader("file:c:/spring-ai/shared/캠퍼스 온라인 쇼핑몰 반품 FAQ.pdf");
+        var documents = reader.read();
 
         vectorStore.write(documents);
     }
