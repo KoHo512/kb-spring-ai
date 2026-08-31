@@ -113,4 +113,13 @@ public class RagTests {
 
         vectorStore.write(documents);
     }
+
+    @Test
+    public void testSimilaritySearch() {
+        var documents = vectorStore.similaritySearch("책에 낙서를 좀 했는데 반품이 되나요?");
+
+        for (Document document : documents) {
+            log.info("{}", document.getText());
+        }
+    }
 }
