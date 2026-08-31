@@ -4,6 +4,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.openai.OpenAiEmbeddingModel;
+import org.springframework.ai.reader.markdown.MarkdownDocumentReader;
+import org.springframework.ai.reader.markdown.config.MarkdownDocumentReaderConfig;
 import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -93,6 +95,20 @@ public class RagTests {
     @Test
     public void testPdfDocumentReader() {
         var reader = new PagePdfDocumentReader("file:c:/spring-ai/shared/캠퍼스 온라인 쇼핑몰 반품 FAQ.pdf");
+        var documents = reader.read();
+
+        vectorStore.write(documents);
+    }
+
+    @Test
+    public void testMarkdownDocumentReader() {
+        var config = MarkdownDocumentReaderConfig.builder()
+                .withIncludeCodeBlock(true)
+                .withIncludeBlockquote(true)
+                .withAdditionalMetadata("docType", "markdown")
+                .build();
+
+        var reader = new MarkdownDocumentReader("file:c:/spring-ai/shared/캠퍼스 온라인 쇼핑몰 반품 정책 매뉴얼.md", config);
         var documents = reader.read();
 
         vectorStore.write(documents);
